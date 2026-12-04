@@ -1,0 +1,38 @@
+/* Página "Criar conta": complementa o login.css (mesmas variáveis e tema claro/escuro).
+   Antes este arquivo era uma cópia do CSS do painel (resetava body/topbar e
+   sobrescrevia o login.css) e não definia nenhuma das classes usadas na página. */
+
+.register-shell { min-height: 760px; }
+.register-visual { min-height: 760px; }
+.register-panel { padding-top: 70px; padding-bottom: 70px; }
+.register-wrap { max-width: 600px; }
+
+.register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+}
+
+.profile-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--focus);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-note span { font-weight: 800; }
+
+/* no desktop o painel do formulário ganha mais espaço que a imagem */
+@media (min-width: 851px) {
+    .register-shell { grid-template-columns: .8fr 1.2fr; }
+}
+
+@media (max-width: 640px) {
+    .register-grid { grid-template-columns: 1fr; }
+}

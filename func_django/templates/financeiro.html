@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Financeiro{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>{% if eh_paciente %}Meus pagamentos{% else %}Financeiro{% endif %}</h1>
+    <div class="acoes-linha">
+        {% if pode_pagar %}
+            <a class="btn btn-primary" href="{% url 'pagar' %}">Realizar pagamento</a>
+            <a class="btn btn-secondary" href="{% url 'pagar_consulta' %}">Pagar por consulta</a>
+        {% endif %}
+        {% if pode_criar %}<a class="btn btn-primary" href="{% url 'novo_pagamento' %}">Registrar pagamento</a>{% endif %}
+    </div>
+</div>
+
+{% if not eh_paciente %}
+<section class="resumo" aria-label="Resumo financeiro">
+    <div class="resumo-card recebido"><span>Total recebido</span><strong>R$ {{ resumo.recebido|floatformat:2 }}</strong></div>
+    <div class="resumo-card pendente"><span>Total pendente</span><strong>R$ {{ resumo.pendente|floatformat:2 }}</strong></div>
+    <div class="resumo-card cancelado"><span>Total cancelado</span><strong>R$ {{ resumo.cancelado|floatformat:2 }}</strong></div>
+    <div class="resumo-card"><span>Total geral ({{ resumo.quantidade }} registros)</span><strong>R$ {{ resumo.total|floatformat:2 }}</strong></div>
+</section>
+
+<form method="GET" class="search-bar">
+    <input type="search" name="q" value="{{ q }}" placeholder="Pesquisar por paciente, CPF ou descrição">
+    <button type="submit" class="btn btn-secondary">Pesquisar</button>
+</form>
+{% endif %}
+
+<div class="table-card">
+    {% if pagamentos %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    {% if not eh_paciente %}<th>Paciente</th><th>CPF</th>{% endif %}
+                    <th>Descrição</th><th>Valor</th><th>Forma</th><th>Status</th><th>Data</th>
+                    {% if pode_excluir or pode_criar or pode_cancelar %}<th class="col-acoes">Ações</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in pagamentos %}
+                <tr>
+                    {% if not eh_paciente %}
+                    <td>{{ p.agendamento.paciente.nome }}</td>
+                    <td>{{ p.agendamento.paciente.cpf }}</td>
+                    {% endif %}
+                    <td>{{ p.descricao }}</td>
+                    <td>R$ {{ p.valor|floatformat:2 }}</td>
+                    <td>{{ p.forma_pagamento }}</td>
+                    <td><span class="badge {{ p.classe_status }}">{{ p.status_pagamento.descricao }}</span></td>
+                    <td>{{ p.data_pagamento|date:"d/m/Y" }}</td>
+                    {% if pode_excluir or pode_criar or pode_cancelar %}
+                    <td class="col-acoes">
+                        <div class="acoes-linha">
+                            {% if pode_criar and p.esta_pendente %}
+                            <form method="POST" action="{% url 'confirmar_pagamento' p.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm">Confirmar</button>
+                            </form>
+                            {% endif %}
+                            {% if pode_cancelar and not p.esta_cancelado %}
+                            <form method="POST" action="{% url 'cancelar_pagamento' p.pk %}"
+                                  onsubmit="return confirm('Cancelar este pagamento? Ele continua no histórico.');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-secondary btn-sm">Cancelar</button>
+                            </form>
+                            {% endif %}
+                            {% if pode_excluir %}
+                            <form method="POST" action="{% url 'excluir' 'pagamentos' p.pk %}"
+                                  onsubmit="return confirm('Excluir este pagamento? Essa ação não pode ser desfeita.');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "_paginacao.html" %}
+    {% else %}
+    <p class="empty">Nenhum pagamento encontrado.</p>
+    {% endif %}
+</div>
+{% endblock %}

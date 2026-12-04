@@ -1,0 +1,668 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+.topbar {
+    background: #102b50;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+}
+
+.user-details strong {
+    font-size: 13px;
+}
+
+.user-details span {
+    font-size: 11px;
+    color: #bfdbfe;
+}
+
+/* BOTÃO SAIR */
+
+.logout-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}
+
+/* CONTEÚDO */
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    font-size: 28px;
+    color: #142b49;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* CARD */
+
+.dashboard-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    max-width: 600px;
+}
+
+.dashboard-card h2 {
+    font-size: 18px;
+    color: #142b49;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item span {
+    color: #64748b;
+}
+
+.info-item strong {
+    color: #1e293b;
+    text-align: right;
+}
+
+/* ORGANIZAÇÃO DOS CARDS */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: start;
+}
+
+.dashboard-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .user-details {
+        text-align: left;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PAINÉIS DA ÁREA DO PACIENTE */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.dashboard-cards .dashboard-card {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin-top: 0 !important;
+}
+
+
+/* ÁREA DA CONTA */
+
+.account-container {
+    width: 100%;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.account-grid .dashboard-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    height: 100%;
+}
+
+.account-grid h2 {
+    margin-bottom: 24px;
+}
+
+/* FORMULÁRIOS */
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.account-description {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* MENSAGENS */
+
+.account-message {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.account-message.success {
+    background: #14532d;
+    color: #dcfce7;
+}
+
+.account-message.error {
+    background: #7f1d1d;
+    color: #fee2e2;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-cards {
+    grid-template-columns: 1fr;
+}
+
+/* PAINÉIS DO DASHBOARD */
+.dashboard-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+.dashboard-cards > .dashboard-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    height: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Tabelas dentro dos painéis */
+.dashboard-card .table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Em telas menores, um painel por linha */
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* PAINÉIS DO DASHBOARD */
+.dashboard-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+.dashboard-cards > .dashboard-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    height: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* CABEÇALHO */
+.dashboard-card .alergias-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card .alergias-header h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+/* BOTÃO ADICIONAR */
+.dashboard-card .alergias-header .btn-adicionar-alergia {
+    background: #334155;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.dashboard-card .alergias-header .btn-adicionar-alergia:hover {
+    background: #475569;
+    border-color: #64748b;
+}
+
+/* FORMULÁRIO */
+.dashboard-card .alergia-cadastro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 12px 0 18px;
+}
+
+/* CAMPO DE TEXTO */
+.dashboard-card .alergia-cadastro input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    margin: 0;
+    box-sizing: border-box;
+
+    background: #172234;
+    color: #e2e8f0;
+
+    border: 1px solid #344256;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-family: inherit;
+
+    outline: none;
+    box-shadow: none;
+    transition: border-color .2s, background .2s;
+}
+
+.dashboard-card .alergia-cadastro input[type="text"]::placeholder {
+    color: #8492a6;
+}
+
+.dashboard-card .alergia-cadastro input[type="text"]:focus {
+    border-color: #64748b;
+    background: #1e293b;
+    box-shadow: 0 0 0 2px rgba(148, 163, 184, .10);
+}
+
+/* BOTÃO SALVAR */
+.dashboard-card .alergia-cadastro button {
+    height: 42px;
+    padding: 0 17px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+
+    background: #334155;
+    color: #f1f5f9;
+
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.dashboard-card .alergia-cadastro button:hover {
+    background: #475569;
+}
+
+/* MENSAGEM VAZIA */
+.dashboard-card .paciente-vazio {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* CELULAR */
+@media (max-width: 480px) {
+    .dashboard-card .alergia-cadastro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-card .alergia-cadastro button {
+        width: 100%;
+    }
+}
+
+.alergias-card .alergias-titulo h2 {
+    margin-bottom: 5px;
+}
+
+.alergias-card .alergias-titulo p {
+    color: #aab7ca;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.alergias-card .alergias-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* BALÕES DE ALERGIAS */
+.alergias-card .alergia-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+
+    /* Tema claro */
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #1e293b;
+}
+
+
+.alergias-card .alergia-indicador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+
+    background: #344761;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alergias-card .alergia-linha strong {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.alergias-card .btn-remover-alergia {
+    padding: 7px 11px;
+    border: 1px solid #52647b;
+    border-radius: 7px;
+    background: transparent;
+    color: #535961;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.alergias-card .btn-remover-alergia:hover {
+    background: #3b485b;
+    color: #fff;
+}
+
+.alergias-card .alergias-vazio {
+    color: #aab7ca;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   CENTRAL DE SUPORTE - AJUSTES VISUAIS
+===================================== */
+
+/* Espaçamento entre os indicadores */
+.dashboard-cards {
+    column-gap: 24px;
+    row-gap: 24px;
+}
+
+/* Painel de chamados abaixo dos indicadores */
+.dashboard-cards + .dashboard-card {
+    width: 100%;
+    max-width: none;
+    margin-top: 24px !important;
+    box-sizing: border-box;
+}
+
+/* Tabela de chamados */
+.dashboard-card .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+/* Cabeçalho e conteúdo */
+.dashboard-card .data-table th,
+.dashboard-card .data-table td {
+    padding: 15px 18px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Cabeçalho */
+.dashboard-card .data-table thead th {
+    font-weight: 600;
+}
+
+/* Linhas */
+.dashboard-card .data-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+/* Rolagem em telas pequenas */
+.dashboard-card .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .dashboard-cards + .dashboard-card {
+        margin-top: 20px !important;
+    }
+
+    .dashboard-card .data-table th,
+    .dashboard-card .data-table td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+/* MENSAGEM DO CHAMADO */
+.chamado-descricao {
+    min-width: 250px;
+    max-width: 400px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+
+/* =====================================
+   ALERGIAS - TEMA CLARO E ESCURO
+===================================== */
+
+/* TEMA CLARO */
+html[data-theme="light"] .alergias-card .alergia-indicador {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+html[data-theme="light"] .alergias-card .btn-remover-alergia {
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .alergias-card .btn-remover-alergia:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* TEMA ESCURO */
+html[data-theme="dark"] .alergias-card .alergia-linha {
+    background: #263449;
+    border-color: #35465d;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .alergias-card .alergia-indicador {
+    background: #344761;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .alergias-card .btn-remover-alergia {
+    color: #cbd5e1;
+    border-color: #52647b;
+}
+
+html[data-theme="dark"] .alergias-card .btn-remover-alergia:hover {
+    background: #3b485b;
+    color: #fff;
+}
